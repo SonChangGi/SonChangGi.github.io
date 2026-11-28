@@ -5,7 +5,7 @@ let path = current === '/index.html' ? '/' : current;
 if (/^\/momentum-factor-lab(?=\/|$)/.test(path)) {
   path = '/factor' + path.slice('/momentum-factor-lab'.length);
 }
-if (/^\/regime(?=\/|$)/.test(path)) path = '/';
+if (path === '/regime' || path === '/regime/index.html') path = '/regime/';
 const next = new URL('https://quant2alpha.com/');
 next.pathname = path;
 next.search = location.search;
